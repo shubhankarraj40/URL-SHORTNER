@@ -42,8 +42,6 @@ async function logClick(urlId: string) {
     device: detectDevice(ua),
     referrer: document.referrer || null,
   });
-  await supabase.rpc as never; // no-op
-  await supabase.from("urls").update({ last_accessed_at: new Date().toISOString(), total_clicks: undefined as never }).eq("id", urlId);
 }
 
 export default function Redirector() {
