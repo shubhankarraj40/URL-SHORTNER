@@ -51,8 +51,9 @@ function UrlDetails() {
     if (shortUrl) QRCode.toDataURL(shortUrl, { width: 320, margin: 1, color: { dark: "#0a0a0f", light: "#ffffff" } }).then(setQrDataUrl);
   }, [shortUrl]);
 
+  type UrlPatch = Partial<{ title: string | null; description: string | null; is_active: boolean; expires_at: string | null }>;
   const update = useMutation({
-    mutationFn: async (patch: Record<string, any>) => {
+    mutationFn: async (patch: UrlPatch) => {
       const { error } = await supabase.from("urls").update(patch).eq("id", id);
       if (error) throw error;
     },

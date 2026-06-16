@@ -13,7 +13,9 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedUrlsIndexRouteImport } from './routes/_authenticated/urls.index'
 import { Route as AuthenticatedUrlsNewRouteImport } from './routes/_authenticated/urls.new'
+import { Route as AuthenticatedUrlsIdRouteImport } from './routes/_authenticated/urls.$id'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -34,9 +36,19 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedUrlsIndexRoute = AuthenticatedUrlsIndexRouteImport.update({
+  id: '/urls/',
+  path: '/urls/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedUrlsNewRoute = AuthenticatedUrlsNewRouteImport.update({
   id: '/urls/new',
   path: '/urls/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedUrlsIdRoute = AuthenticatedUrlsIdRouteImport.update({
+  id: '/urls/$id',
+  path: '/urls/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
@@ -44,13 +56,17 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/urls/$id': typeof AuthenticatedUrlsIdRoute
   '/urls/new': typeof AuthenticatedUrlsNewRoute
+  '/urls/': typeof AuthenticatedUrlsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/urls/$id': typeof AuthenticatedUrlsIdRoute
   '/urls/new': typeof AuthenticatedUrlsNewRoute
+  '/urls': typeof AuthenticatedUrlsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -58,20 +74,24 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/urls/$id': typeof AuthenticatedUrlsIdRoute
   '/_authenticated/urls/new': typeof AuthenticatedUrlsNewRoute
+  '/_authenticated/urls/': typeof AuthenticatedUrlsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/dashboard' | '/urls/new'
+  fullPaths: '/' | '/auth' | '/dashboard' | '/urls/$id' | '/urls/new' | '/urls/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/dashboard' | '/urls/new'
+  to: '/' | '/auth' | '/dashboard' | '/urls/$id' | '/urls/new' | '/urls'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/dashboard'
+    | '/_authenticated/urls/$id'
     | '/_authenticated/urls/new'
+    | '/_authenticated/urls/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -110,6 +130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/urls/': {
+      id: '/_authenticated/urls/'
+      path: '/urls'
+      fullPath: '/urls/'
+      preLoaderRoute: typeof AuthenticatedUrlsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/urls/new': {
       id: '/_authenticated/urls/new'
       path: '/urls/new'
@@ -117,17 +144,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUrlsNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/urls/$id': {
+      id: '/_authenticated/urls/$id'
+      path: '/urls/$id'
+      fullPath: '/urls/$id'
+      preLoaderRoute: typeof AuthenticatedUrlsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedUrlsIdRoute: typeof AuthenticatedUrlsIdRoute
   AuthenticatedUrlsNewRoute: typeof AuthenticatedUrlsNewRoute
+  AuthenticatedUrlsIndexRoute: typeof AuthenticatedUrlsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedUrlsIdRoute: AuthenticatedUrlsIdRoute,
   AuthenticatedUrlsNewRoute: AuthenticatedUrlsNewRoute,
+  AuthenticatedUrlsIndexRoute: AuthenticatedUrlsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
