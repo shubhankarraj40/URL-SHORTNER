@@ -1,18 +1,7 @@
 # Snip — URL Shortener
 
-A production-ready URL shortener built on **TanStack Start** (React 19, Vite) and **Lovable Cloud** (managed Postgres + Auth + serverless functions).
+A production-ready URL shortener built on **TanStack Start** (React 19, Vite) managed Postgres + Auth + serverless functions.
 
-## Features
-
-- ✂️ Create short URLs with random codes or custom aliases
-- 🔒 Optional password protection (SHA-256 hashed)
-- ⏰ Optional expiry dates (expired links show a proper error page)
-- 📊 Per-URL analytics: total clicks, device, browser, referrer, timestamps
-- 📱 Auto-generated QR codes (downloadable PNG)
-- 🔍 Search, filter, and paginate your URL library
-- 🔐 Email/password + Google OAuth authentication
-- 🛡️ Row-Level Security on every table
-- 🎨 Dark, "developer-tool" UI with semantic design tokens
 
 ## Stack
 
